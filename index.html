@@ -3,40 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101923">
+<meta name="theme-color" content="#111923">
 <title>SIGNAL | فروشگاه اکانت کالاف دیوتی موبایل</title>
 <style>
-:root{--bg:#0d151e;--panel:#17232f;--panel2:#1d2b38;--text:#f4f7fa;--muted:#9aabb9;--orange:#ff9b36;--teal:#13b8a6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#111c27;border-bottom:1px solid #263541;position:sticky;top:0;z-index:5}
-.brand{font-size:26px;font-weight:900;letter-spacing:2px;color:#fff}.brand span{color:var(--orange)}
-.iconbtn{border:0;background:var(--panel2);color:white;border-radius:12px;padding:10px 14px;font-size:20px;cursor:pointer}
-.hero{margin:26px auto 34px;width:88%;max-width:1120px;padding:34px 6%;border-radius:24px;background:linear-gradient(115deg,#0d827d,#155e68 55%,#1d3c4b);min-height:180px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.hero h1{font-size:clamp(25px,4vw,40px);margin:0 0 8px}.hero p{margin:0;color:#d9f6f1}.heroMark{font-size:clamp(38px,8vw,76px);font-weight:1000;color:#ffffff22;letter-spacing:3px}
-main{width:88%;max-width:1120px;margin:auto}.sectionHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.sectionHead h2{margin:0;font-size:24px}.count{color:var(--muted);font-size:13px;background:var(--panel);padding:5px 12px;border-radius:20px}
-.empty{background:var(--panel);border:1px solid #263746;border-radius:20px;padding:48px 20px;text-align:center;color:var(--muted)}.emptyIcon{font-size:42px;color:var(--orange)}.empty h3{color:#fff;margin:8px 0}.empty p{margin:0}
-footer{text-align:center;color:#718391;padding:36px 12px;font-size:12px}
-.drawer{display:none;position:fixed;inset:0;background:#0009;z-index:10}.drawer.show{display:block}.drawerBox{position:absolute;right:0;top:0;height:100%;width:min(340px,88%);background:#14212c;padding:22px;box-shadow:-10px 0 30px #0006}.drawerTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.drawer a{display:block;color:white;text-decoration:none;padding:13px;border-bottom:1px solid #2a3945}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalBox{width:min(420px,100%);background:#172530;border:1px solid #334652;border-radius:20px;padding:24px}.modalBox h2{margin:0 0 6px}.modalBox p{color:var(--muted);font-size:13px}.modalBox input{width:100%;padding:14px;border:1px solid #405361;background:#0d1821;color:white;border-radius:12px;font:inherit;direction:ltr;text-align:left;margin:12px 0}.action{width:100%;border:0;border-radius:12px;padding:13px;background:var(--orange);color:#1b2025;font-weight:bold;font-size:15px;cursor:pointer}.close{background:transparent;color:#b9c5cd;border:0;font-size:24px;cursor:pointer}.notice{font-size:12px!important;background:#102d32;padding:10px;border-radius:10px;color:#a8e7dd!important;margin-top:14px}
-@media(max-width:600px){header{padding:0 5%;height:64px}.hero{width:92%;padding:26px 6%;margin-top:18px}.heroMark{display:none}main{width:92%}.sectionHead h2{font-size:21px}}
+:root{--bg:#111820;--surface:#1b252f;--surface2:#222e39;--line:#303d49;--text:#f4f6f8;--muted:#9ba8b3;--orange:#ff982f;--orange2:#ffb15c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{height:74px;padding:0 max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;background:#151e27;border-bottom:1px solid #293541;position:sticky;top:0;z-index:5}
+.brand{font-size:27px;font-weight:900;letter-spacing:2px;color:#fff}.brand span{color:var(--orange)}
+.menu-btn{width:45px;height:43px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:white;font-size:23px;cursor:pointer}
+main{width:90%;max-width:1120px;margin:34px auto 0}
+.intro{padding:24px 28px;background:linear-gradient(110deg,#202d38,#18232d);border:1px solid #2c3944;border-radius:20px;margin-bottom:30px}
+.intro h1{font-size:clamp(23px,4vw,34px);margin:0 0 4px}.intro p{margin:0;color:var(--muted);font-size:14px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 17px}.section-head h2{margin:0;font-size:24px}.count{font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:5px 13px;white-space:nowrap}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.search{flex:1;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--text);font:inherit;outline:none}
+.filter{border:1px solid var(--line);background:var(--surface2);color:#e5e9ec;border-radius:12px;padding:9px 15px;font:inherit;font-size:13px;cursor:pointer}
+.filter.active{background:#50351f;border-color:#a7652a;color:#ffc17e}
+.empty{min-height:250px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:35px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.empty-symbol{width:76px;height:76px;border-radius:50%;background:#ff982f18;border:1px solid #ff982f55;color:var(--orange);font-size:42px;display:grid;place-items:center;margin-bottom:12px}
+.empty h3{margin:0 0 5px;color:#fff;font-size:19px}.empty p{margin:0;color:var(--muted);font-size:14px}
+footer{text-align:center;color:#71808c;padding:35px 12px 25px;font-size:12px}
+.drawer{display:none;position:fixed;inset:0;background:#000a;z-index:10}.drawer.show{display:block}.drawer-panel{position:absolute;right:0;top:0;height:100%;width:min(330px,88%);background:#19242e;padding:22px;box-shadow:-10px 0 30px #0006}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.drawer a{display:block;padding:13px 10px;color:#f5f6f7;text-decoration:none;border-bottom:1px solid var(--line)}
+.close{background:transparent;border:0;color:#c5cdd3;font-size:27px;cursor:pointer}.modal{display:none;position:fixed;inset:0;z-index:20;background:#000b;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{width:min(420px,100%);background:#1b2731;border:1px solid #394753;border-radius:20px;padding:23px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:0;font-size:21px}.modal p{color:var(--muted);font-size:13px;margin:8px 0}
+.modal input{width:100%;padding:13px;border:1px solid #43515d;background:#111b24;color:white;border-radius:12px;font:inherit;direction:ltr;text-align:center;letter-spacing:3px;margin:12px 0;outline:none}
+.primary{width:100%;border:0;border-radius:12px;padding:13px;background:var(--orange);color:#20170f;font-weight:bold;font:inherit;cursor:pointer}
+.note{background:#30271e;border:1px solid #674725;border-radius:11px;padding:10px;color:#f2c18e!important;font-size:12px!important;margin-top:14px!important}
+#otpStep{display:none}
+@media(max-width:600px){header{height:66px;padding:0 5%}main{width:92%;margin-top:22px}.intro{padding:20px;margin-bottom:24px}.section-head h2{font-size:21px}.empty{min-height:220px}.tools{gap:7px}.filter{padding:8px 11px}}
 </style>
 </head>
 <body>
-<header><div class="brand">SIG<span>N</span>AL</div><button class="iconbtn" id="menuBtn" aria-label="باز کردن منو">☰</button></header>
-<section class="hero"><div><h1>فروشگاه اکانت SIGNAL</h1><p>اکانت‌های بازی را اینجا پیدا کن.</p></div><div class="heroMark">SIGNAL</div></section>
-<main><div class="sectionHead"><h2>اکانت‌ها</h2><span class="count">۰ اکانت موجود</span></div>
-<section class="empty"><div class="emptyIcon">◎</div><h3>هنوز اکانتی برای فروش اضافه نشده است</h3><p>به‌زودی اکانت‌های موجود در این بخش نمایش داده می‌شوند.</p></section></main>
-<footer>© SIGNAL — فروشگاه اکانت</footer>
-<div class="drawer" id="drawer"><div class="drawerBox"><div class="drawerTop"><strong class="brand">SIG<span>N</span>AL</strong><button class="close" id="closeMenu">×</button></div><a href="#accounts" id="accountsLink">اکانت‌ها</a><a href="#" id="loginLink">ورود / ثبت‌نام</a></div></div>
-<div class="modal" id="loginModal"><div class="modalBox"><div style="display:flex;justify-content:space-between;align-items:center"><h2>ورود به SIGNAL</h2><button class="close" id="closeModal">×</button></div><p>برای ادامه، شماره موبایل خود را وارد کنید.</p><form id="phoneForm"><input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx" autocomplete="tel" required><button class="action" type="submit">ادامه</button></form><p id="formMessage" aria-live="polite"></p><p class="notice">نسخه آزمایشی سایت: ارسال پیامک و تأیید واقعی شماره هنوز فعال نشده است.</p></div></div>
+<header><div class="brand">SIG<span>N</span>AL</div><button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button></header>
+<main id="accounts">
+<section class="intro"><h1>فروشگاه SIGNAL</h1><p>اکانت مورد نظرت رو پیدا کن و با خیال راحت انتخاب کن.</p></section>
+<div class="section-head"><h2>اکانت‌ها</h2><span class="count">۰ اکانت موجود</span></div>
+<div class="tools"><input class="search" type="search" placeholder="جست‌وجو در اکانت‌ها..." aria-label="جست‌وجوی اکانت"><button class="filter active" type="button">همه اکانت‌ها</button><button class="filter" type="button">جدیدترین</button></div>
+<section class="empty"><div class="empty-symbol">◎</div><h3>هنوز اکانتی برای فروش اضافه نشده است</h3><p>به‌زودی اکانت‌های موجود در این بخش نمایش داده می‌شوند.</p></section>
+</main>
+<footer>© SIGNAL — فروشگاه اکانت کالاف دیوتی موبایل</footer>
+<div class="drawer" id="drawer"><div class="drawer-panel"><div class="drawer-head"><strong class="brand">SIG<span>N</span>AL</strong><button class="close" id="closeMenu" aria-label="بستن">×</button></div><a href="#accounts" id="accountsLink">اکانت‌ها</a><a href="#" id="loginLink">ورود / ثبت‌نام</a></div></div>
+<div class="modal" id="loginModal"><div class="modal-box">
+<div class="modal-head"><h2 id="modalTitle">ورود به SIGNAL</h2><button class="close" id="closeModal" aria-label="بستن">×</button></div>
+<div id="phoneStep"><p>برای ادامه، شماره موبایل خود را وارد کنید.</p><form id="phoneForm"><input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx" autocomplete="tel" required><button class="primary" type="submit">ادامه</button></form></div>
+<div id="otpStep"><p>کد ۶ رقمی تأیید را وارد کنید.</p><form id="otpForm"><input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="one-time-code" required><button class="primary" type="submit">تأیید کد</button></form></div>
+<p id="formMessage" aria-live="polite"></p><p class="note">این نسخه پیش‌نمایش است؛ ارسال پیامک، تأیید واقعی شماره و ذخیره اطلاعات هنوز به سایت متصل نشده‌اند.</p>
+</div></div>
 <script>
-const drawer=document.getElementById('drawer'),modal=document.getElementById('loginModal');
+const drawer=document.getElementById('drawer'),modal=document.getElementById('loginModal'),phoneStep=document.getElementById('phoneStep'),otpStep=document.getElementById('otpStep'),message=document.getElementById('formMessage');
 document.getElementById('menuBtn').onclick=()=>drawer.classList.add('show');
 document.getElementById('closeMenu').onclick=()=>drawer.classList.remove('show');
 drawer.addEventListener('click',e=>{if(e.target===drawer)drawer.classList.remove('show')});
-document.getElementById('loginLink').onclick=e=>{e.preventDefault();drawer.classList.remove('show');modal.classList.add('show')};
+document.getElementById('accountsLink').onclick=()=>drawer.classList.remove('show');
+document.getElementById('loginLink').onclick=e=>{e.preventDefault();drawer.classList.remove('show');phoneStep.style.display='block';otpStep.style.display='none';message.textContent='';document.getElementById('modalTitle').textContent='ورود به SIGNAL';modal.classList.add('show')};
 document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
-document.getElementById('phoneForm').onsubmit=e=>{e.preventDefault();const p=document.getElementById('phone').value.trim();const m=document.getElementById('formMessage');if(!/^09[0-9]{9}$/.test(p)){m.textContent='شماره موبایل باید با 09 شروع شود و ۱۱ رقم باشد.';m.style.color='#ff9b70'}else{m.textContent='شماره از نظر قالب درست است؛ تأیید پیامکی هنوز به سایت متصل نشده.';m.style.color='#75dfc8'}};
+document.getElementById('phoneForm').onsubmit=e=>{e.preventDefault();const p=document.getElementById('phone').value.trim();if(!/^09[0-9]{9}$/.test(p)){message.textContent='شماره موبایل باید با 09 شروع شود و ۱۱ رقم باشد.';message.style.color='#ff9b70';return}phoneStep.style.display='none';otpStep.style.display='block';document.getElementById('modalTitle').textContent='تأیید شماره موبایل';message.textContent='صفحه واردکردن کد نمایش داده شد؛ ارسال پیامک هنوز فعال نیست.';message.style.color='#f2c18e'};
+document.getElementById('otpForm').onsubmit=e=>{e.preventDefault();const v=document.getElementById('otp').value.trim();if(!/^\d{6}$/.test(v)){message.textContent='کد باید دقیقاً ۶ رقم باشد.';message.style.color='#ff9b70'}else{message.textContent='ظاهر کد درست است؛ برای تأیید واقعی باید سرویس پیامک متصل شود.';message.style.color='#f2c18e'}};
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
 </script>
 </body></html>
