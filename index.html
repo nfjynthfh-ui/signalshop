@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<title>SIGNAL | فروشگاه اکانت کالاف دیوتی موبایل</title>
+<style>
+:root{--bg:#0d151e;--panel:#17232f;--panel2:#1d2b38;--text:#f4f7fa;--muted:#9aabb9;--orange:#ff9b36;--teal:#13b8a6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#111c27;border-bottom:1px solid #263541;position:sticky;top:0;z-index:5}
+.brand{font-size:26px;font-weight:900;letter-spacing:2px;color:#fff}.brand span{color:var(--orange)}
+.iconbtn{border:0;background:var(--panel2);color:white;border-radius:12px;padding:10px 14px;font-size:20px;cursor:pointer}
+.hero{margin:26px auto 34px;width:88%;max-width:1120px;padding:34px 6%;border-radius:24px;background:linear-gradient(115deg,#0d827d,#155e68 55%,#1d3c4b);min-height:180px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:clamp(25px,4vw,40px);margin:0 0 8px}.hero p{margin:0;color:#d9f6f1}.heroMark{font-size:clamp(38px,8vw,76px);font-weight:1000;color:#ffffff22;letter-spacing:3px}
+main{width:88%;max-width:1120px;margin:auto}.sectionHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.sectionHead h2{margin:0;font-size:24px}.count{color:var(--muted);font-size:13px;background:var(--panel);padding:5px 12px;border-radius:20px}
+.empty{background:var(--panel);border:1px solid #263746;border-radius:20px;padding:48px 20px;text-align:center;color:var(--muted)}.emptyIcon{font-size:42px;color:var(--orange)}.empty h3{color:#fff;margin:8px 0}.empty p{margin:0}
+footer{text-align:center;color:#718391;padding:36px 12px;font-size:12px}
+.drawer{display:none;position:fixed;inset:0;background:#0009;z-index:10}.drawer.show{display:block}.drawerBox{position:absolute;right:0;top:0;height:100%;width:min(340px,88%);background:#14212c;padding:22px;box-shadow:-10px 0 30px #0006}.drawerTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.drawer a{display:block;color:white;text-decoration:none;padding:13px;border-bottom:1px solid #2a3945}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalBox{width:min(420px,100%);background:#172530;border:1px solid #334652;border-radius:20px;padding:24px}.modalBox h2{margin:0 0 6px}.modalBox p{color:var(--muted);font-size:13px}.modalBox input{width:100%;padding:14px;border:1px solid #405361;background:#0d1821;color:white;border-radius:12px;font:inherit;direction:ltr;text-align:left;margin:12px 0}.action{width:100%;border:0;border-radius:12px;padding:13px;background:var(--orange);color:#1b2025;font-weight:bold;font-size:15px;cursor:pointer}.close{background:transparent;color:#b9c5cd;border:0;font-size:24px;cursor:pointer}.notice{font-size:12px!important;background:#102d32;padding:10px;border-radius:10px;color:#a8e7dd!important;margin-top:14px}
+@media(max-width:600px){header{padding:0 5%;height:64px}.hero{width:92%;padding:26px 6%;margin-top:18px}.heroMark{display:none}main{width:92%}.sectionHead h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="brand">SIG<span>N</span>AL</div><button class="iconbtn" id="menuBtn" aria-label="باز کردن منو">☰</button></header>
+<section class="hero"><div><h1>فروشگاه اکانت SIGNAL</h1><p>اکانت‌های بازی را اینجا پیدا کن.</p></div><div class="heroMark">SIGNAL</div></section>
+<main><div class="sectionHead"><h2>اکانت‌ها</h2><span class="count">۰ اکانت موجود</span></div>
+<section class="empty"><div class="emptyIcon">◎</div><h3>هنوز اکانتی برای فروش اضافه نشده است</h3><p>به‌زودی اکانت‌های موجود در این بخش نمایش داده می‌شوند.</p></section></main>
+<footer>© SIGNAL — فروشگاه اکانت</footer>
+<div class="drawer" id="drawer"><div class="drawerBox"><div class="drawerTop"><strong class="brand">SIG<span>N</span>AL</strong><button class="close" id="closeMenu">×</button></div><a href="#accounts" id="accountsLink">اکانت‌ها</a><a href="#" id="loginLink">ورود / ثبت‌نام</a></div></div>
+<div class="modal" id="loginModal"><div class="modalBox"><div style="display:flex;justify-content:space-between;align-items:center"><h2>ورود به SIGNAL</h2><button class="close" id="closeModal">×</button></div><p>برای ادامه، شماره موبایل خود را وارد کنید.</p><form id="phoneForm"><input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx" autocomplete="tel" required><button class="action" type="submit">ادامه</button></form><p id="formMessage" aria-live="polite"></p><p class="notice">نسخه آزمایشی سایت: ارسال پیامک و تأیید واقعی شماره هنوز فعال نشده است.</p></div></div>
+<script>
+const drawer=document.getElementById('drawer'),modal=document.getElementById('loginModal');
+document.getElementById('menuBtn').onclick=()=>drawer.classList.add('show');
+document.getElementById('closeMenu').onclick=()=>drawer.classList.remove('show');
+drawer.addEventListener('click',e=>{if(e.target===drawer)drawer.classList.remove('show')});
+document.getElementById('loginLink').onclick=e=>{e.preventDefault();drawer.classList.remove('show');modal.classList.add('show')};
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.getElementById('phoneForm').onsubmit=e=>{e.preventDefault();const p=document.getElementById('phone').value.trim();const m=document.getElementById('formMessage');if(!/^09[0-9]{9}$/.test(p)){m.textContent='شماره موبایل باید با 09 شروع شود و ۱۱ رقم باشد.';m.style.color='#ff9b70'}else{m.textContent='شماره از نظر قالب درست است؛ تأیید پیامکی هنوز به سایت متصل نشده.';m.style.color='#75dfc8'}};
+</script>
+</body></html>
